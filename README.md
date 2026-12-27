@@ -2,62 +2,42 @@
 
 > Hae Spotify-soittolista ja tee sen biiseistä psykoanalyysi — tunnetilat, persoonallisuuspiirteet, toistuvat teemat.
 
-**Status:** 🟡 Suunnitteluvaihe (MVP 0.1.0)
+**Käytössä:** https://samppafin.github.io/SpotifyPlaylistTherapist/
 
----
+## Mitä se tekee
 
-## Idea
+1. Kirjaudu Spotifyhin, kokeile esimerkkilistaa tai liitä biisit tekstinä.
+2. **Pika-analyysi** tulee heti ja ilman avaimia. Se lasketaan selaimessa biisien nimistä, artisteista, julkaisuvuosista, lisäysajoista ja genreistä (jos Spotify antaa ne).
+3. **Tekoälyanalyysi** on valinnainen. "Yhdistä tekoäly" kirjaa sinut OpenRouteriin, ja analyysin kirjoittaa ilmainen kielimalli. Silloin biisien nimet lähetetään OpenRouterille.
 
-Mitä soittolistasi kertoo sinusta? SpotifyPlaylistTherapist analysoi soittolistasi biisit:
+Analyysi on viihdettä, ei psykologinen arvio.
 
-- **Audio Features** (valence, energy, danceability, tempo, jne.) → tunnetilaprofiili
-- **Lyriikat** (Genius API) → sentiment, teemat, avainsanat
-- **Psykologinen yhteenveto** → persoonallisuusarviot (Big Five), hallitsevat tunnetilat, Freud-tyylinen analyysi
+## Rakenne
 
-Kaikki tämä yhdellä klikkauksella — ja ripauksella huumoria.
+| Tiedosto | Sisältö |
+|---|---|
+| `public/index.html` | Sivu ja tyylit |
+| `public/app.js` | Käyttöliittymä, Spotify- ja OpenRouter-kirjautuminen (PKCE) |
+| `public/analysis.js` | Pika-analyysi |
+| `public/ai.js` | Tekoälyn kehote, kutsu ja vastauksen tarkistus |
+| `src/` | Aiempi TypeScript-kokeilu, jota sivu ei käytä |
 
----
-
-## Tech Stack
-
-| Kerros | Teknologia |
-|--------|-----------|
-| Frontend | Single-file HTML/CSS/JS (Vanilla, GitHub Pages) |
-| Auth | Spotify OAuth 2.0 PKCE |
-| API:t | Spotify Web API, Genius API, OpenAI |
-| NLP/LLM | GPT-4o-mini (analyysin generointi) |
-| Testit | Vitest + Playwright |
-
----
-
-## Kansiorakenne
-
-```
-SpotifyPlaylistTherapist/
-├── claude.md              # Projektitiedosto (AI:n ohjeet)
-├── public/                # GitHub Pages -juuri
-│   └── demo.html          # Single-file SPA
-├── src/                   # TypeScript
-│   ├── spotify/           # Spotify API -integraatio
-│   ├── analyze/           # Analyysimoottorit
-│   └── engine/            # Raportin generointi
-└── .github/workflows/     # CI/CD
-```
-
----
+Build-vaihetta ei ole. `public/` julkaistaan GitHub Pagesiin, kun `main` päivittyy. Kun muutat JS-tiedostoja, kasvata `?v=`-numeroa, ettei selain käytä vanhaa versiota.
 
 ## Kehitys
 
 ```bash
-# Asenna riippuvuudet
 npm install
-
-# Aja testit
-npm test
-
-# Aja demo (Express mock-server)
-npm run demo
+npm run demo       # http://127.0.0.1:5555/
+npm test           # yksikkötestit
+npx playwright install chromium && npm run test:e2e   # selaintestit, Spotify ja OpenRouter jäljiteltyinä
 ```
+
+## Spotify-asetukset
+
+- [Dashboardissa](https://developer.spotify.com/dashboard) Redirect URI:n pitää olla täsmälleen `https://samppafin.github.io/SpotifyPlaylistTherapist/`. Paikalliseen kehitykseen lisää myös `http://127.0.0.1:5555/`.
+- Spotifyn omien listojen biisejä ei välttämättä saa rajapinnasta. Kopioi ne omalle listalle.
+- Älä koskaan tallenna API-avaimia tähän repoon. Kaikki `public/`-kansiossa on julkista.
 
 ---
 
