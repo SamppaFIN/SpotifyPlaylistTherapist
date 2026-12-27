@@ -25,9 +25,9 @@
 ```json
 {
   "projekti": "SpotifyPlaylistTherapist",
-  "versio": "0.2.0",
-  "kuvaus": "Landing page — selaa kaikki Spotify-soittolistasi ja niiden biisit. Analyysit rakennetaan myöhemmin tämän päälle.",
-  "tila": "landing_page_valmis"
+  "versio": "0.5.0",
+  "kuvaus": "Soittolistan psykoanalyysi: pika-analyysi selaimessa ja valinnainen tekoälyanalyysi OpenRouterilla. Rakenne: katso README.md.",
+  "tila": "toimiva_versio"
 }
 ```
 

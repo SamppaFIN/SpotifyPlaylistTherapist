@@ -1,7 +1,7 @@
 {
   "name": "spotify-playlist-therapist",
-  "version": "0.2.0",
-  "description": "Selaa Spotify-soittolistojasi — analyysit tulossa myöhemmin",
+  "version": "0.5.0",
+  "description": "Soittolistan psykoanalyysi",
   "type": "module",
   "scripts": {
     "test": "vitest run",
